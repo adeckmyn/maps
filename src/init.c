@@ -2,20 +2,20 @@
 #include <R_ext/Rdynload.h>
 
 /* .C calls */
-extern void char_to_ascii(void *, void *, void *);
-extern void kernel_region_region(void *, void *, void *, void *, void *, void *, void *);
-extern void kernel_region_x(void *, void *, void *, void *, void *, void *, void *, void *, void *);
-extern void kernel_smooth(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
-extern void map_clip_poly(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
-extern void map_getg(void *, void *, void *, void *, void *, void *, void *);
-extern void map_getl(void *, void *, void *, void *, void *, void *, void *, void *);
-extern void map_in_one_polygon(void *, void *, void *, void *, void *, void *, void *, void *);
-extern void map_in_polygon(void *, void *, void *, void *, void *, void *, void *);
-extern void map_match(void *, void *, void *, void *, void *, void *);
-extern void map_thin(void *, void *, void *, void *, void *);
-extern void map_type(void *, void *);
-extern void map_where(void *, void *, void *, void *, void *);
-extern void map_wrap_poly(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
+extern void char_to_ascii(int *n, char **s, int *result);
+extern void kernel_region_region(int *n, int *d, double *x, int *region, double *lambda, int *nr, double *krr);
+extern void kernel_region_x(int *n, int *d, double *x, int *region, int *no, double *xo, double *lambda, int *nr, double *krx);
+extern void kernel_smooth(int *n, int *d, double *x, double *zr, int *region, int *no, double *xo, double *zo, double *lambda, int *normalize);
+extern void map_clip_poly(double* xin, double *yin, int *nin, double* xout, double *yout, int *nout, double *xlim, int *inside, int *poly, int *npoly);
+extern void map_getg(char **database, int *which, int *nwhich, int *sl, int *retlines, double *range, int *fill);
+extern void map_getl(char **database, int *which, int *nwhich, int *getcoords, double *x, double *y, double *range, int *fill);
+extern void map_in_one_polygon(double *px, double *py, int *np, double *x, double *y, int *n, int *result, int *hit);
+extern void map_in_polygon(double *px, double *py, int *np, double *x, double *y, int *n, int *result);
+extern void map_match(int *ntable, char **table, int *nx, char **x, int *result, int *exact);
+extern void map_thin(double *x, double *y, int *n, double *delta, int *symmetric);
+extern void map_type(char **database, int *type);
+extern void map_where(char **database, double *x, double *y, int *n, int *poly);
+extern void map_wrap_poly(double *xin, double *yin, int *nin, double *xout, double *yout, int *nout, double *xmin, double *xmax, int *poly, int *npoly, double *antarctica);
 
 static const R_CMethodDef CEntries[] = {
     {"char_to_ascii",        (DL_FUNC) &char_to_ascii,         3},
